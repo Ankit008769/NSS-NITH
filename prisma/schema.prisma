@@ -1,0 +1,521 @@
+// NSS NIT Hamirpur — content model.
+// Specified in docs/03-CONTENT-MODEL-AND-ADMIN.md §1.
+//
+// Prisma 7 conventions: `prisma-client` generator with a mandatory `output`, no
+// `url` in the datasource block (it lives in prisma.config.ts), and a driver
+// adapter at runtime (@prisma/adapter-pg). See .agents/skills/prisma-upgrade-v7/.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Shared enums
+// ---------------------------------------------------------------------------
+
+/// Publication lifecycle. Everything public-facing is a transition, never a
+/// silent save. ARCHIVED content stays reachable at /archive (GIGW requirement).
+enum Status {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum Role {
+  SUPER_ADMIN
+  PROGRAMME_OFFICER
+  EDITOR
+  CONTRIBUTOR
+}
+
+enum NoticeCategory {
+  GENERAL
+  RECRUITMENT
+  CAMP
+  EVENT
+  RESULT
+  CIRCULAR
+  URGENT
+}
+
+enum PersonRole {
+  COORDINATOR
+  PROGRAMME_OFFICER
+  COUNCIL
+  VOLUNTEER
+  ALUMNI
+}
+
+enum DocCategory {
+  ANNUAL_REPORT
+  CAMP_REPORT
+  CIRCULAR
+  FORM
+  CONSTITUTION
+  MAGAZINE
+  OTHER
+}
+
+enum SubmissionStatus {
+  NEW
+  REVIEWED
+  ACCEPTED
+  REJECTED
+}
+
+// ---------------------------------------------------------------------------
+// Identity & security  (used from Phase 4; defined now so there is one migration)
+// ---------------------------------------------------------------------------
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(CONTRIBUTOR)
+  /// AES-256-GCM encrypted at rest, keyed from AUTH_SECRET. TOTP is mandatory for
+  /// every admin account — see doc 03 §4.
+  totpSecret   String?
+  totpEnabled  Boolean   @default(false)
+  /// Highest RFC 6238 time step already accepted for this user. Passed back as
+  /// `afterTimeStep` so a code that was observed (shoulder-surfed, keylogged,
+  /// replayed from a proxy) cannot be used a second time inside its 30s window.
+  totpLastStep Int?
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sessions   Session[]
+  auditLogs  AuditLog[]
+  uploads    Media[]
+  notices    Notice[]
+  recoveries RecoveryCode[]
+}
+
+model Session {
+  id String @id @default(cuid())
+  /// SHA-256 of the cookie value, never the value itself. A database leak must not
+  /// hand the attacker a set of live sessions.
+  tokenHash    String   @unique
+  userId       String
+  /// Absolute expiry (24h). `idleExpires` is the shorter rolling one (8h).
+  expires      DateTime
+  idleExpires  DateTime
+  ip           String?
+  userAgent    String?
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expires])
+}
+
+/// Login throttling. Kept in the database rather than in process memory so the
+/// limit still holds across a restart or a second instance.
+model LoginAttempt {
+  id         String   @id @default(cuid())
+  /// Lower-cased email when known, otherwise empty — paired with IP so neither a
+  /// single account nor a single source can be hammered.
+  email      String
+  ip         String
+  successful Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ip, createdAt])
+}
+
+/// Single-use TOTP recovery codes, stored hashed.
+model RecoveryCode {
+  id       String    @id @default(cuid())
+  userId   String
+  codeHash String
+  usedAt   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Append-only. Written on every create/update/delete/publish/login.
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  before    Json?
+  after     Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Media
+// ---------------------------------------------------------------------------
+
+/// A media *slot*, not necessarily a file.
+///
+/// Deviation from doc 03 §1, deliberate: `url` is nullable. The site ships with
+/// zero photographs, so a Media row exists to declare "a photograph of X belongs
+/// here" with mandatory alt text, and the file arrives later through the admin
+/// panel. This encodes the project's core constraint in the schema rather than
+/// relying on editors to remember it.
+model Media {
+  id           String   @id @default(cuid())
+  /// REQUIRED. Enforced again in the admin UI and API — an image without alt
+  /// text cannot be saved (WCAG 1.1.1, GIGW mandatory).
+  alt          String
+  url          String?
+  filename     String?
+  mime         String?
+  bytes        Int?
+  width        Int?
+  height       Int?
+  blurhash     String?
+  /// Shown inside the placeholder while the slot is unfilled.
+  label        String?
+  caption      String?
+  credit       String?
+  /// Videos cannot be published without one (GIGW: captions/transcripts).
+  transcript   String?
+  tags         String[] @default([])
+  uploadedById String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  uploadedBy   User?         @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  albumItems   AlbumItem[]
+  albumCovers  Album[]       @relation("AlbumCover")
+  eventCovers  Event[]       @relation("EventCover")
+  personPhotos Person[]
+  heroSlides   HeroSlide[]
+  achievements Achievement[]
+}
+
+// ---------------------------------------------------------------------------
+// Core content
+// ---------------------------------------------------------------------------
+
+model Wing {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  tagline     String
+  description String[] @default([])
+  objectives  String[] @default([])
+  /// Inline SVG path data drawn at 24×24, so the bundle carries no icon library.
+  iconPath    String
+  order       Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  events Event[]
+
+  @@index([order])
+}
+
+model Notice {
+  id          String         @id @default(cuid())
+  slug        String         @unique
+  title       String
+  summary     String
+  /// Paragraphs. Phase 4 swaps this for a TipTap document; the repository layer
+  /// already normalises through a codec so the public shape will not change.
+  body        String[]       @default([])
+  category    NoticeCategory @default(GENERAL)
+  isPinned    Boolean        @default(false)
+  status      Status         @default(DRAFT)
+  publishAt   DateTime?
+  expireAt    DateTime?
+  session     String?
+  createdById String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  createdBy   User?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  attachments Attachment[]
+
+  @@index([status, publishAt])
+  @@index([isPinned, publishAt])
+}
+
+model Event {
+  id                   String    @id @default(cuid())
+  slug                 String    @unique
+  title                String
+  summary              String
+  body                 String[]  @default([])
+  wingId               String?
+  startAt              DateTime
+  endAt                DateTime?
+  venue                String
+  isAllDay             Boolean   @default(false)
+  registrationUrl      String?
+  registrationDeadline DateTime?
+  coverMediaId         String?
+  albumId              String?
+  reportId             String?
+  volunteersCount      Int?
+  beneficiaries        Int?
+  status               Status    @default(DRAFT)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  wing   Wing?     @relation(fields: [wingId], references: [id], onDelete: SetNull)
+  cover  Media?    @relation("EventCover", fields: [coverMediaId], references: [id], onDelete: SetNull)
+  album  Album?    @relation(fields: [albumId], references: [id], onDelete: SetNull)
+  report Document? @relation(fields: [reportId], references: [id], onDelete: SetNull)
+
+  @@index([status, startAt])
+  @@index([wingId])
+}
+
+model Person {
+  id          String     @id @default(cuid())
+  name        String
+  role        PersonRole
+  designation String
+  department  String?
+  session     String?
+  unit        String?
+  branch      String?
+  rollNumber  String?
+  email       String?
+  phone       String?
+  photoId     String?
+  bio         String?
+  order       Int        @default(0)
+  isPublic    Boolean    @default(true)
+  /// Privacy default is OFF. Contact details are only exposed when an officer
+  /// explicitly opts in — a public volunteer directory must not leak phone numbers.
+  showContact Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  photo Media? @relation(fields: [photoId], references: [id], onDelete: SetNull)
+
+  @@index([role, session, order])
+}
+
+model Album {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  date         DateTime?
+  description  String?
+  coverMediaId String?
+  status       Status   @default(DRAFT)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  /// `coverMediaId` existed from the start but had no relation behind it, so the
+  /// chosen cover could never actually be read back. SetNull rather than Cascade:
+  /// deleting a photograph must blank the cover, not delete the album.
+  cover  Media?      @relation("AlbumCover", fields: [coverMediaId], references: [id], onDelete: SetNull)
+  items  AlbumItem[]
+  events Event[]
+
+  @@index([status, date])
+}
+
+model AlbumItem {
+  id      String @id @default(cuid())
+  albumId String
+  mediaId String
+  order   Int    @default(0)
+
+  album Album @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  media Media @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@unique([albumId, mediaId])
+  @@index([albumId, order])
+}
+
+model Document {
+  id        String      @id @default(cuid())
+  title     String
+  category  DocCategory
+  year      Int?
+  fileUrl   String
+  bytes     Int
+  pages     Int?
+  status    Status      @default(PUBLISHED)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  events Event[]
+
+  @@index([category, year])
+}
+
+model Attachment {
+  id       String  @id @default(cuid())
+  noticeId String?
+  title    String
+  fileUrl  String
+  bytes    Int
+  pages    Int?
+  mime     String  @default("application/pdf")
+  order    Int     @default(0)
+
+  notice Notice? @relation(fields: [noticeId], references: [id], onDelete: Cascade)
+
+  @@index([noticeId])
+}
+
+/// Block-composed pages (About, Vision, statutory pages). `blocks` is a
+/// discriminated-union array validated with Zod on write and on read, so an
+/// unknown block type degrades to nothing rather than crashing the route.
+model Page {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  title          String
+  blocks         Json     @default("[]")
+  seoTitle       String?
+  seoDescription String?
+  /// Statutory pages cannot be deleted by an editor (doc 04 §2).
+  isSystem       Boolean  @default(false)
+  status         Status   @default(PUBLISHED)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Faq {
+  id       String  @id @default(cuid())
+  question String
+  answer   String
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+
+  @@index([order])
+}
+
+// ---------------------------------------------------------------------------
+// Site chrome
+// ---------------------------------------------------------------------------
+
+model HeroSlide {
+  id       String  @id @default(cuid())
+  headline String
+  subhead  String
+  ctaLabel String?
+  ctaHref  String?
+  mediaId  String?
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+
+  media Media? @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+
+  @@index([order])
+}
+
+model StatCounter {
+  id       String  @id @default(cuid())
+  label    String
+  value    Int
+  suffix   String?
+  iconPath String
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+
+  @@index([order])
+}
+
+model Achievement {
+  id          String    @id @default(cuid())
+  title       String
+  description String
+  date        DateTime?
+  mediaId     String?
+  link        String?
+  order       Int       @default(0)
+  isActive    Boolean   @default(true)
+
+  media Media? @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+
+  @@index([order])
+}
+
+model ImportantLink {
+  id       String  @id @default(cuid())
+  label    String
+  href     String
+  group    String  @default("important")
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+
+  @@index([group, order])
+}
+
+model NavItem {
+  id       String  @id @default(cuid())
+  label    String
+  href     String?
+  parentId String?
+  order    Int     @default(0)
+  isActive Boolean @default(true)
+
+  parent   NavItem?  @relation("NavTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children NavItem[] @relation("NavTree")
+
+  @@index([parentId, order])
+}
+
+/// Free-form key/value settings: contact block, socials, footer columns,
+/// emergency strip, enrolment window, maintenance mode.
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Inbound submissions
+// ---------------------------------------------------------------------------
+
+model VolunteerApplication {
+  id              String           @id @default(cuid())
+  name            String
+  rollNumber      String
+  branch          String
+  year            Int
+  email           String
+  phone           String
+  preferredWingId String?
+  motivation      String?
+  session         String
+  status          SubmissionStatus @default(NEW)
+  notes           String?
+  ip              String?
+  createdAt       DateTime         @default(now())
+
+  @@index([status, createdAt])
+}
+
+model FeedbackMessage {
+  id        String           @id @default(cuid())
+  name      String
+  email     String
+  subject   String?
+  message   String
+  status    SubmissionStatus @default(NEW)
+  ip        String?
+  createdAt DateTime         @default(now())
+
+  @@index([status, createdAt])
+}

@@ -1,0 +1,59 @@
+# Draft production stack for an institute VM.
+#
+# This is the deployment path that actually works today: the media storage driver
+# has a `local` implementation only, which needs a persistent disk. A serverless
+# host would need a Blob/R2 driver written first — see src/lib/media/storage.ts.
+#
+#   cp .env.example .env.production   # then fill it in
+#   docker compose -f docker-compose.prod.yml up -d --build
+#   docker compose -f docker-compose.prod.yml exec web pnpm prisma migrate deploy
+#
+# Put a TLS-terminating reverse proxy (Caddy, nginx, or the institute's) in front
+# of this. HSTS is already sent by the app, so it must only ever be served over
+# HTTPS in production.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nss}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.production}
+      POSTGRES_DB: ${POSTGRES_DB:-nss_nith}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    # Deliberately not published to the host: only the app needs to reach it.
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nss}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?set NEXT_PUBLIC_SITE_URL}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nss}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-nss_nith}?schema=public
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL}
+      AUTH_SECRET: ${AUTH_SECRET:?generate with: openssl rand -base64 32}
+      MEDIA_DRIVER: local
+    volumes:
+      # Uploaded photographs and PDFs. Losing this volume means every image and
+      # report on the site 404s while the database still references them — it is
+      # as important as the database, and `pnpm db:backup` covers both.
+      - media-uploads:/app/var/uploads
+    ports:
+      - "127.0.0.1:3020:3020"
+
+volumes:
+  postgres-data:
+  media-uploads:

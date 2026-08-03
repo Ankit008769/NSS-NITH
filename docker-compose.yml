@@ -1,0 +1,24 @@
+# Local development database only. Production uses a managed Postgres
+# (Neon/Supabase) or an institute-hosted instance — see docs/00-PLAN.md.
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: nss-nith-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nss
+      POSTGRES_PASSWORD: nss_local_dev
+      POSTGRES_DB: nss_nith
+    ports:
+      # 5433 on the host: 5432 is commonly already taken by another local Postgres.
+      - "5433:5432"
+    volumes:
+      - nss_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nss -d nss_nith"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  nss_pgdata:

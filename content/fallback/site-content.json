@@ -1,0 +1,932 @@
+{
+  "generatedAt": "2026-08-03T09:16:06.286Z",
+  "heroSlides": [
+    {
+      "headline": "Not me, but you",
+      "subhead": "The National Service Scheme unit of NIT Hamirpur — students volunteering in the villages, schools and hospitals around the campus.",
+      "ctaLabel": "Join NSS",
+      "ctaHref": "/join",
+      "media": {
+        "alt": "Volunteers at a village outreach programme",
+        "label": "Hero slide 1"
+      }
+    },
+    {
+      "headline": "Special Camping Programme",
+      "subhead": "Seven days in an adopted village — surveys, sanitation drives, health camps and adult literacy sessions.",
+      "ctaLabel": "About Special Camping",
+      "ctaHref": "/programmes/special-camping",
+      "media": {
+        "alt": "Special camping group photograph",
+        "label": "Hero slide 2"
+      }
+    },
+    {
+      "headline": "Blood donation drives",
+      "subhead": "Our volunteers run regular donation camps with the regional hospital through the year.",
+      "ctaLabel": "See our programmes",
+      "ctaHref": "/programmes",
+      "media": {
+        "alt": "Blood donation camp on campus",
+        "label": "Hero slide 3"
+      }
+    }
+  ],
+  "stats": [
+    {
+      "label": "Enrolled volunteers",
+      "value": 0,
+      "iconPath": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"
+    },
+    {
+      "label": "Service hours logged",
+      "value": 0,
+      "iconPath": "M12 6v6l4 2M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20Z"
+    },
+    {
+      "label": "Special camps held",
+      "value": 0,
+      "iconPath": "m3 20 9-16 9 16H3Z"
+    },
+    {
+      "label": "Blood units collected",
+      "value": 0,
+      "iconPath": "M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"
+    },
+    {
+      "label": "Villages adopted",
+      "value": 0,
+      "iconPath": "M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"
+    }
+  ],
+  "wings": [
+    {
+      "slug": "education",
+      "name": "Education & Literacy",
+      "tagline": "Teaching in the schools around campus",
+      "description": [
+        "Volunteers run regular teaching sessions at government schools near the institute, covering mathematics, science and English for students preparing for board examinations.",
+        "The wing also runs adult literacy sessions during the annual special camping programme."
+      ],
+      "objectives": [
+        "Weekly teaching sessions at partner government schools",
+        "Examination preparation support for Class X and XII students",
+        "Adult literacy work during special camping",
+        "Book and stationery collection drives"
+      ],
+      "iconPath": "M12 3 2 8l10 5 10-5-10-5ZM4 12v5c0 1.5 3.6 3 8 3s8-1.5 8-3v-5"
+    },
+    {
+      "slug": "health-blood-donation",
+      "name": "Health & Blood Donation",
+      "tagline": "Camps, drives and awareness",
+      "description": [
+        "The wing organises blood donation camps in partnership with the regional hospital, along with health check-up camps in adopted villages.",
+        "It also runs awareness sessions on communicable disease, nutrition and first aid."
+      ],
+      "objectives": [
+        "Blood donation camps through the academic year",
+        "Health check-up camps in adopted villages",
+        "First-aid and CPR training for volunteers",
+        "Awareness drives on nutrition and hygiene"
+      ],
+      "iconPath": "M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"
+    },
+    {
+      "slug": "environment",
+      "name": "Environment & Plantation",
+      "tagline": "Plantation, conservation and waste",
+      "description": [
+        "Plantation drives on campus and in surrounding villages, plus segregation and composting work aimed at reducing what the campus sends to landfill."
+      ],
+      "objectives": [
+        "Annual plantation drives with survival tracking",
+        "Waste segregation and composting on campus",
+        "Water conservation awareness",
+        "Clean-up drives at local water bodies"
+      ],
+      "iconPath": "M12 22V12M12 12C12 7 8 3 3 3c0 5 4 9 9 9ZM12 12c0-5 4-9 9-9 0 5-4 9-9 9Z"
+    },
+    {
+      "slug": "swachhta",
+      "name": "Swachhta",
+      "tagline": "Swachh Bharat on and around campus",
+      "description": [
+        "Cleanliness drives, Swachhata Pakhwada activities and sanitation awareness in adopted villages, aligned with the Swachh Bharat Mission."
+      ],
+      "objectives": [
+        "Swachhata Pakhwada fortnight activities",
+        "Village sanitation surveys",
+        "Campus cleanliness drives",
+        "Awareness on safe sanitation practice"
+      ],
+      "iconPath": "M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"
+    },
+    {
+      "slug": "disaster-relief",
+      "name": "Disaster Preparedness & Relief",
+      "tagline": "Training and response",
+      "description": [
+        "Himachal Pradesh sees landslides and flash floods most monsoons. The wing trains volunteers in basic response and coordinates relief collection when the district administration asks for support."
+      ],
+      "objectives": [
+        "Disaster response training for volunteers",
+        "Relief material collection and dispatch",
+        "Mock drills with the institute's safety office",
+        "First-response awareness in adopted villages"
+      ],
+      "iconPath": "M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"
+    },
+    {
+      "slug": "digital-literacy",
+      "name": "Digital Literacy",
+      "tagline": "Basic computing where it is scarce",
+      "description": [
+        "Volunteers teach basic computer and smartphone skills to school students and villagers — online forms, government portals, digital payments and staying safe online."
+      ],
+      "objectives": [
+        "Basic computing sessions at partner schools",
+        "Help with government portal and scheme applications",
+        "Online safety and fraud awareness",
+        "Digital payment literacy"
+      ],
+      "iconPath": "M2 4h20v12H2zM8 20h8M12 16v4"
+    },
+    {
+      "slug": "digital-literacy-wing",
+      "name": "Digital Literacy Wing",
+      "tagline": "Teaching villagers to use online government services",
+      "description": [
+        "Volunteers run weekly sessions in the adopted villages. The focus is on DigiLocker, UMANG and online grievance filing."
+      ],
+      "objectives": [
+        "Run one session per week",
+        "Train 200 residents this session",
+        "Set up a helpdesk at the panchayat office"
+      ],
+      "iconPath": "M12 2 2 7l10 5 10-5-10-5Zm0 8L2 15l10 5 10-5-10-5Z"
+    },
+    {
+      "slug": "women-empowerment",
+      "name": "Women Empowerment",
+      "tagline": "Awareness, skills and safety",
+      "description": [
+        "Sessions on health, legal rights and self-defence, along with skill workshops run with self-help groups in adopted villages."
+      ],
+      "objectives": [
+        "Health and hygiene awareness sessions",
+        "Legal rights and helpline awareness",
+        "Self-defence workshops",
+        "Skill workshops with village self-help groups"
+      ],
+      "iconPath": "M12 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM12 12v9M9 18h6"
+    },
+    {
+      "slug": "community-outreach",
+      "name": "Community Outreach",
+      "tagline": "Orphanages, old-age homes and beyond",
+      "description": [
+        "Regular visits to orphanages and old-age homes in the district, clothing and book donation drives, and support for local community events."
+      ],
+      "objectives": [
+        "Regular orphanage and old-age home visits",
+        "Clothing and book donation drives",
+        "Festival celebrations with the community",
+        "Support for district-level welfare programmes"
+      ],
+      "iconPath": "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8Z"
+    }
+  ],
+  "notices": [
+    {
+      "slug": "sample-enrolment-notice",
+      "title": "NSS enrolment for the 2026–27 session opens",
+      "summary": "First-year students may register for NSS enrolment for the coming session. Placeholder notice — replace from the admin panel.",
+      "body": [
+        "This is placeholder content used to lay out and test the notice page. It will be replaced by a real notice entered through the admin panel.",
+        "A real notice would set out eligibility, the enrolment window, the 120-hour annual commitment and the documents required at registration."
+      ],
+      "category": "Recruitment",
+      "publishedAt": "2026-07-28T00:00:00.000Z",
+      "isPinned": true,
+      "session": "2026-27",
+      "attachments": [
+        {
+          "title": "Enrolment form",
+          "href": "#",
+          "bytes": 184320,
+          "pages": 2
+        },
+        {
+          "title": "Enrolment guidelines",
+          "href": "#",
+          "bytes": 512000,
+          "pages": 6
+        }
+      ]
+    },
+    {
+      "slug": "republic-day-cleanliness-drive-2027",
+      "title": "Republic Day Cleanliness Drive 2027",
+      "summary": "Volunteers will run a sanitation drive in the adopted village on 26 January.",
+      "body": [
+        "This is a test notice created through the admin panel. It has a second paragraph to confirm blank-line separation becomes separate paragraphs on the public page."
+      ],
+      "category": "Camp",
+      "publishedAt": "2026-08-03T03:34:30.586Z"
+    },
+    {
+      "slug": "sample-special-camping-notice",
+      "title": "Special Camping Programme — volunteer selection list",
+      "summary": "Selected volunteers for the seven-day residential camp. Placeholder notice.",
+      "body": [
+        "Placeholder content. A real notice would carry the selection list as an attachment along with reporting instructions and the packing list."
+      ],
+      "category": "Camp",
+      "publishedAt": "2026-07-21T00:00:00.000Z",
+      "session": "2026-27",
+      "attachments": [
+        {
+          "title": "Selection list",
+          "href": "#",
+          "bytes": 96256,
+          "pages": 4
+        }
+      ]
+    },
+    {
+      "slug": "sample-blood-donation-notice",
+      "title": "Blood donation camp — registration open",
+      "summary": "Registration for the upcoming donation camp. Placeholder notice.",
+      "body": [
+        "Placeholder content, to be replaced through the admin panel."
+      ],
+      "category": "Event",
+      "publishedAt": "2026-07-14T00:00:00.000Z",
+      "session": "2026-27"
+    },
+    {
+      "slug": "sample-certificate-notice",
+      "title": "Service certificates for the 2025–26 session",
+      "summary": "Certificate collection details for volunteers who completed their hours. Placeholder notice.",
+      "body": [
+        "Placeholder content, to be replaced through the admin panel."
+      ],
+      "category": "General",
+      "publishedAt": "2026-06-30T00:00:00.000Z",
+      "session": "2025-26",
+      "attachments": [
+        {
+          "title": "Eligible volunteers",
+          "href": "#",
+          "bytes": 143360,
+          "pages": 9
+        }
+      ]
+    },
+    {
+      "slug": "sample-circular-notice",
+      "title": "Circular — revised service-hour reporting format",
+      "summary": "Revised format for reporting volunteer service hours. Placeholder notice.",
+      "body": [
+        "Placeholder content, to be replaced through the admin panel."
+      ],
+      "category": "Circular",
+      "publishedAt": "2026-06-18T00:00:00.000Z",
+      "session": "2025-26",
+      "attachments": [
+        {
+          "title": "Reporting format",
+          "href": "#",
+          "bytes": 61440,
+          "pages": 1
+        }
+      ]
+    },
+    {
+      "slug": "sample-plantation-notice",
+      "title": "Plantation drive — volunteer call",
+      "summary": "Call for volunteers for the monsoon plantation drive. Placeholder notice.",
+      "body": [
+        "Placeholder content, to be replaced through the admin panel."
+      ],
+      "category": "Event",
+      "publishedAt": "2026-06-05T00:00:00.000Z",
+      "session": "2025-26"
+    }
+  ],
+  "events": [
+    {
+      "slug": "sample-teaching-session",
+      "title": "Weekly Teaching Session",
+      "summary": "Regular teaching at a partner government school. Placeholder event.",
+      "body": [
+        "Placeholder content, to be replaced through the admin panel."
+      ],
+      "wing": "education",
+      "startAt": "2026-09-06T08:30:00.000Z",
+      "endAt": "2026-09-06T11:00:00.000Z",
+      "venue": "Government Senior Secondary School, Hamirpur",
+      "cover": {
+        "alt": "Volunteer teaching a school class",
+        "label": "Event cover"
+      }
+    },
+    {
+      "slug": "sample-swachhata-pakhwada",
+      "title": "Swachhata Pakhwada",
+      "summary": "Fortnight of cleanliness and sanitation activities. Placeholder event.",
+      "body": [
+        "Placeholder content, to be replaced through the admin panel."
+      ],
+      "wing": "swachhta",
+      "startAt": "2026-09-01T02:30:00.000Z",
+      "endAt": "2026-09-15T11:30:00.000Z",
+      "venue": "Campus and surrounding villages",
+      "cover": {
+        "alt": "Swachhata Pakhwada cleanliness drive",
+        "label": "Event cover"
+      }
+    },
+    {
+      "slug": "sample-plantation-drive",
+      "title": "Monsoon Plantation Drive",
+      "summary": "Campus and village plantation drive. Placeholder event.",
+      "body": [
+        "Placeholder content, to be replaced through the admin panel."
+      ],
+      "wing": "environment",
+      "startAt": "2026-08-28T01:30:00.000Z",
+      "endAt": "2026-08-28T05:30:00.000Z",
+      "venue": "Campus and adopted village",
+      "cover": {
+        "alt": "Volunteers planting saplings",
+        "label": "Event cover"
+      }
+    },
+    {
+      "slug": "sample-blood-donation-camp",
+      "title": "Blood Donation Camp",
+      "summary": "Donation camp run with the regional hospital. Placeholder event used for layout.",
+      "body": [
+        "Placeholder content. A real event page would carry the schedule, the organising wing, the registration link and a report after the event."
+      ],
+      "wing": "health-blood-donation",
+      "startAt": "2026-08-19T04:00:00.000Z",
+      "endAt": "2026-08-19T10:30:00.000Z",
+      "venue": "Student Activity Centre, NIT Hamirpur",
+      "registrationUrl": "#",
+      "registrationDeadline": "2026-08-17T18:29:00.000Z",
+      "cover": {
+        "alt": "Blood donation camp in progress",
+        "label": "Event cover"
+      }
+    },
+    {
+      "slug": "sample-special-camp-2026",
+      "title": "Special Camping Programme 2026",
+      "summary": "Seven-day residential camp in the adopted village. Placeholder event.",
+      "body": [
+        "Placeholder content, to be replaced through the admin panel."
+      ],
+      "wing": "community-outreach",
+      "startAt": "2026-05-11T02:30:00.000Z",
+      "endAt": "2026-05-17T12:30:00.000Z",
+      "venue": "Adopted village, Hamirpur district",
+      "cover": {
+        "alt": "Special camping group at the village",
+        "label": "Event cover"
+      },
+      "volunteersCount": 0,
+      "beneficiaries": 0,
+      "albumSlug": "sample-special-camping",
+      "report": {
+        "title": "Camp report",
+        "href": "#",
+        "bytes": 2306867,
+        "pages": 28
+      }
+    },
+    {
+      "slug": "sample-orphanage-visit",
+      "title": "Orphanage Visit",
+      "summary": "Volunteer visit and activity session. Placeholder event.",
+      "body": [
+        "Placeholder content, to be replaced through the admin panel."
+      ],
+      "wing": "community-outreach",
+      "startAt": "2026-04-20T04:30:00.000Z",
+      "endAt": "2026-04-20T09:30:00.000Z",
+      "venue": "Hamirpur district",
+      "cover": {
+        "alt": "Volunteers with children at an orphanage",
+        "label": "Event cover"
+      },
+      "albumSlug": "sample-community-outreach"
+    }
+  ],
+  "people": [
+    {
+      "id": "cmscmbwst002o8erpmjhxzeaf",
+      "name": "To be added",
+      "role": "coordinator",
+      "designation": "Programme Coordinator, NSS",
+      "department": "NIT Hamirpur",
+      "session": "2026-27",
+      "photo": {
+        "alt": "Photograph of the Programme Coordinator"
+      },
+      "order": 1
+    },
+    {
+      "id": "cmscmbwsw002q8erpurr1zk8m",
+      "name": "To be added",
+      "role": "programme-officer",
+      "designation": "Programme Officer, Unit I",
+      "department": "NIT Hamirpur",
+      "session": "2026-27",
+      "unit": "Unit I",
+      "photo": {
+        "alt": "Photograph of the Programme Officer, Unit I"
+      },
+      "order": 1
+    },
+    {
+      "id": "cmscmbwsy002s8erp9p1ofi7u",
+      "name": "To be added",
+      "role": "programme-officer",
+      "designation": "Programme Officer, Unit II",
+      "department": "NIT Hamirpur",
+      "session": "2026-27",
+      "unit": "Unit II",
+      "photo": {
+        "alt": "Photograph of the Programme Officer, Unit II"
+      },
+      "order": 2
+    },
+    {
+      "id": "cmscmbwt1002u8erps0zcfuvg",
+      "name": "To be added",
+      "role": "council",
+      "designation": "Student Secretary",
+      "session": "2026-27",
+      "photo": {
+        "alt": "Photograph of the Student Secretary"
+      },
+      "order": 1
+    },
+    {
+      "id": "cmscmbwt3002w8erpowtilgof",
+      "name": "To be added",
+      "role": "council",
+      "designation": "Joint Secretary",
+      "session": "2026-27",
+      "photo": {
+        "alt": "Photograph of the Joint Secretary"
+      },
+      "order": 2
+    },
+    {
+      "id": "cmscmbwt5002y8erpnmgzc1n5",
+      "name": "To be added",
+      "role": "council",
+      "designation": "Treasurer",
+      "session": "2026-27",
+      "photo": {
+        "alt": "Photograph of the Treasurer"
+      },
+      "order": 3
+    },
+    {
+      "id": "cmscmbwt800308erpgm5gj3p7",
+      "name": "To be added",
+      "role": "council",
+      "designation": "Head, Education & Literacy Wing",
+      "session": "2026-27",
+      "photo": {
+        "alt": "Photograph of the Education wing head"
+      },
+      "order": 4
+    },
+    {
+      "id": "cmscmbwt900328erpj0flc3zj",
+      "name": "To be added",
+      "role": "council",
+      "designation": "Head, Health & Blood Donation Wing",
+      "session": "2026-27",
+      "photo": {
+        "alt": "Photograph of the Health wing head"
+      },
+      "order": 5
+    },
+    {
+      "id": "cmscmbwtb00348erpymmnfsxr",
+      "name": "To be added",
+      "role": "council",
+      "designation": "Head, Environment Wing",
+      "session": "2026-27",
+      "photo": {
+        "alt": "Photograph of the Environment wing head"
+      },
+      "order": 6
+    }
+  ],
+  "albums": [
+    {
+      "slug": "swachhta-drive-hamirpur-bus-stand",
+      "title": "Swachhta Drive — Hamirpur Bus Stand",
+      "date": "2026-07-12T00:00:00.000Z",
+      "description": "Volunteers cleared and segregated waste at the main bus stand over one morning.",
+      "items": [
+        {
+          "alt": "Volunteers sorting waste into bins"
+        },
+        {
+          "alt": "Group photograph at the bus stand"
+        },
+        {
+          "alt": "Cleared pavement after the drive"
+        }
+      ]
+    },
+    {
+      "slug": "sample-special-camping",
+      "title": "Special Camping Programme",
+      "date": "2026-05-17T00:00:00.000Z",
+      "description": "Placeholder album. Photographs are uploaded through the admin panel.",
+      "eventSlug": "sample-special-camp-2026",
+      "items": [
+        {
+          "alt": "Special camping photograph 1"
+        },
+        {
+          "alt": "Special camping photograph 2"
+        },
+        {
+          "alt": "Special camping photograph 3"
+        },
+        {
+          "alt": "Special camping photograph 4"
+        },
+        {
+          "alt": "Special camping photograph 5"
+        },
+        {
+          "alt": "Special camping photograph 6"
+        },
+        {
+          "alt": "Special camping photograph 7"
+        },
+        {
+          "alt": "Special camping photograph 8"
+        }
+      ]
+    },
+    {
+      "slug": "sample-community-outreach",
+      "title": "Community Outreach",
+      "date": "2026-04-20T00:00:00.000Z",
+      "description": "Placeholder album.",
+      "eventSlug": "sample-orphanage-visit",
+      "items": [
+        {
+          "alt": "Community outreach photograph 1"
+        },
+        {
+          "alt": "Community outreach photograph 2"
+        },
+        {
+          "alt": "Community outreach photograph 3"
+        },
+        {
+          "alt": "Community outreach photograph 4"
+        },
+        {
+          "alt": "Community outreach photograph 5"
+        },
+        {
+          "alt": "Community outreach photograph 6"
+        }
+      ]
+    },
+    {
+      "slug": "sample-blood-donation",
+      "title": "Blood Donation Camp",
+      "date": "2026-03-12T00:00:00.000Z",
+      "description": "Placeholder album.",
+      "items": [
+        {
+          "alt": "Blood donation camp photograph 1"
+        },
+        {
+          "alt": "Blood donation camp photograph 2"
+        },
+        {
+          "alt": "Blood donation camp photograph 3"
+        },
+        {
+          "alt": "Blood donation camp photograph 4"
+        },
+        {
+          "alt": "Blood donation camp photograph 5"
+        },
+        {
+          "alt": "Blood donation camp photograph 6"
+        }
+      ]
+    },
+    {
+      "slug": "sample-plantation",
+      "title": "Plantation Drive",
+      "date": "2026-02-08T00:00:00.000Z",
+      "description": "Placeholder album.",
+      "items": [
+        {
+          "alt": "Plantation drive photograph 1"
+        },
+        {
+          "alt": "Plantation drive photograph 2"
+        },
+        {
+          "alt": "Plantation drive photograph 3"
+        },
+        {
+          "alt": "Plantation drive photograph 4"
+        },
+        {
+          "alt": "Plantation drive photograph 5"
+        },
+        {
+          "alt": "Plantation drive photograph 6"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "title": "Camp report",
+      "category": "Camp Report",
+      "href": "#",
+      "bytes": 2306867,
+      "pages": 28
+    },
+    {
+      "title": "NSS Constitution / Manual",
+      "category": "Constitution",
+      "href": "#",
+      "bytes": 1258291,
+      "pages": 64
+    },
+    {
+      "title": "Service-hour reporting format",
+      "category": "Form",
+      "href": "#",
+      "bytes": 61440,
+      "pages": 1
+    },
+    {
+      "title": "Volunteer enrolment form",
+      "category": "Form",
+      "href": "#",
+      "bytes": 184320,
+      "pages": 2
+    },
+    {
+      "title": "Circular — service-hour reporting",
+      "category": "Circular",
+      "year": 2026,
+      "href": "#",
+      "bytes": 61440,
+      "pages": 1
+    },
+    {
+      "title": "NSS Annual Report 2025–26",
+      "category": "Annual Report",
+      "year": 2026,
+      "href": "#",
+      "bytes": 4404019,
+      "pages": 42
+    },
+    {
+      "title": "Special Camping Report 2026",
+      "category": "Camp Report",
+      "year": 2026,
+      "href": "#",
+      "bytes": 2306867,
+      "pages": 28
+    },
+    {
+      "title": "NSS Annual Report 2024–25",
+      "category": "Annual Report",
+      "year": 2025,
+      "href": "#",
+      "bytes": 3984589,
+      "pages": 38
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Placeholder recognition",
+      "description": "Awards and recognitions are entered through the admin panel. This card exists to show the layout.",
+      "date": "2026-01-26T00:00:00.000Z",
+      "media": {
+        "alt": "Award ceremony photograph"
+      }
+    },
+    {
+      "title": "Placeholder recognition",
+      "description": "Second placeholder card.",
+      "date": "2025-11-14T00:00:00.000Z",
+      "media": {
+        "alt": "Recognition photograph"
+      }
+    },
+    {
+      "title": "Placeholder recognition",
+      "description": "Third placeholder card.",
+      "date": "2025-09-24T00:00:00.000Z",
+      "media": {
+        "alt": "Recognition photograph"
+      }
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Who can enrol in NSS?",
+      "answer": "Placeholder answer. Enrolment eligibility is confirmed by the NSS office each session and published as a notice."
+    },
+    {
+      "question": "How many hours do I need to complete?",
+      "answer": "The National Service Scheme requires 120 hours of service per year, or 240 hours across two years, along with participation in one special camping programme."
+    },
+    {
+      "question": "What is the Special Camping Programme?",
+      "answer": "A seven-day residential camp in an adopted village, covering surveys, sanitation, health camps and literacy work."
+    },
+    {
+      "question": "Do I get a certificate?",
+      "answer": "Placeholder answer. Certificate issue is confirmed by the NSS office and announced through a notice."
+    },
+    {
+      "question": "How do I log my service hours?",
+      "answer": "Placeholder answer. Hours are currently reported on the prescribed format available under Reports & Documents."
+    },
+    {
+      "question": "Can I choose which wing to work with?",
+      "answer": "Placeholder answer. Volunteers indicate a preferred wing at enrolment and may work across wings through the year."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "about/vision-mission",
+      "title": "Vision & Mission",
+      "blocks": [
+        {
+          "text": "Vision",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "text": "That every student who passes through NIT Hamirpur leaves with a working understanding of the community around the campus, and the habit of contributing to it.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Mission",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "type": "list",
+          "items": [
+            "To give volunteers sustained, practical contact with the communities neighbouring the institute rather than one-off events",
+            "To direct the technical skills of an engineering campus at local problems — sanitation, digital access, water, energy",
+            "To run the Special Camping Programme as a genuine residential engagement, not a formality",
+            "To keep an honest public record of what the unit does, including what it has not managed to do"
+          ],
+          "ordered": false
+        },
+        {
+          "text": "Guiding principles",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "type": "definitions",
+          "items": [
+            {
+              "term": "Not me but you",
+              "description": "The community’s assessment of its own needs comes before the volunteer’s."
+            },
+            {
+              "term": "Continuity over spectacle",
+              "description": "A weekly teaching session that runs all year is worth more than a single large event."
+            },
+            {
+              "term": "Records that mean something",
+              "description": "Hours logged reflect work actually done."
+            }
+          ]
+        },
+        {
+          "text": "This page is edited from the administration panel. The NSS office will replace this text with the unit’s approved vision and mission statement.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "seoDescription": "Vision, mission and objectives of the NSS unit at NIT Hamirpur."
+    },
+    {
+      "slug": "disclaimer",
+      "title": "Disclaimer",
+      "blocks": [
+        {
+          "text": "This website is maintained by the National Service Scheme unit of National Institute of Technology Hamirpur. Although every effort is made to keep the information on it current and accurate, it should not be treated as a legal statement or relied upon for any legal purpose.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Where there is any discrepancy between information on this website and an official notice, circular or order issued by the NSS office, the institute or the Ministry of Youth Affairs & Sports, **the official document prevails**.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Links to external websites are provided for convenience. The NSS unit is not responsible for the content, accuracy or availability of external websites, and a link does not constitute an endorsement.",
+          "type": "paragraph"
+        },
+        {
+          "text": "The unit accepts no responsibility for loss or damage arising from the use of information on this website. If you find an error, please report it through the [feedback form](/feedback) so it can be corrected.",
+          "type": "paragraph"
+        }
+      ],
+      "seoDescription": "The status of the information published on the NSS NIT Hamirpur website."
+    },
+    {
+      "slug": "website-policies",
+      "title": "Website Policies",
+      "blocks": [
+        {
+          "text": "These policies are drafts prepared alongside the website build. They must be reviewed and approved by the NSS office and the institute before launch.",
+          "tone": "warning",
+          "type": "callout"
+        },
+        {
+          "text": "Privacy policy",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "text": "This website does not require you to identify yourself in order to read it. We do not collect personal information from visitors browsing the site.",
+          "type": "paragraph"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Information you enter into the volunteer application or feedback form is stored so the NSS office can act on it, and is not sold or shared with third parties.",
+            "The site sets no advertising or tracking cookies. Cookies are used only to remember your text-size and contrast preferences, and to keep an administrator signed in.",
+            "Server logs may record your IP address for security and abuse prevention."
+          ],
+          "ordered": false
+        },
+        {
+          "text": "Copyright policy",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "text": "Material on this website may be reproduced free of charge in any format provided it is reproduced accurately and not used in a misleading context. Where material is being republished, the source must be acknowledged. Permission to reproduce does not extend to any material on this site identified as the copyright of a third party.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Hyperlinking policy",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "text": "**Links to external sites.** At several places this website contains links to other websites. These are provided for convenience. We are not responsible for the content or reliability of linked sites, and a link should not be taken as an endorsement.",
+          "type": "paragraph"
+        },
+        {
+          "text": "**Links to this site.** No prior permission is required to link to pages on this website. However, we would like to be informed so that any change of address can be notified. We do not permit our pages to be loaded into frames on your site.",
+          "type": "paragraph"
+        },
+        {
+          "text": "Terms of use",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "text": "Every effort is made to keep this website accessible and available. We do not guarantee uninterrupted availability and accept no liability for any interruption. Where this website differs from an official document issued by the NSS office or the institute, the official document is authoritative — see the [disclaimer](/disclaimer).",
+          "type": "paragraph"
+        },
+        {
+          "text": "Reporting a problem",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "text": "If any part of this policy is unclear, or if you believe material has been published in error, please write to the NSS office using the [feedback form](/feedback).",
+          "type": "paragraph"
+        }
+      ],
+      "seoDescription": "Privacy policy, copyright policy, hyperlinking policy and terms of use."
+    }
+  ]
+}

@@ -157,8 +157,8 @@ export async function SiteFooter() {
 
           <div className="mt-5 flex flex-col gap-2 border-t border-navy-800 pt-5 text-xs text-paper/70 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              Content owned and maintained by the National Service Scheme unit,{" "}
-              {siteConfig.institute}.
+              Content owned and maintained by Ankit Bhukar.{" "}
+              
             </p>
             <p data-tabular>
               Last updated:{" "}

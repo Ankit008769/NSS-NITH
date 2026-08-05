@@ -61,7 +61,9 @@ admin at **`/nssadmin`**, files under 500 lines, nothing in the repo root except
 - [x] `next.config.ts`: security headers, image formats/qualities
 - [x] `.env.example` + `src/lib/env.ts` — env parsed and validated with Zod at boot
 - [x] Prettier, `pnpm verify` (lint · typecheck · contrast)
-- [ ] Wire `origin` to the fork; CI workflow; Husky pre-commit + secret scan
+- [x] Wire `origin` to the fork; CI workflow (`.github/workflows/ci.yml` — static,
+      accessibility, Lighthouse)
+- [ ] Husky pre-commit + secret scan
 
 ## Phase 1 — Design system & app shell ✅ *done*
 
@@ -331,7 +333,11 @@ re-export (`pnpm db:export`) when scheduling far ahead.
 - [x] **Deployable draft**: `output: "standalone"`, multi-stage `Dockerfile`
       (non-root, healthcheck, no source in the runtime image),
       `docker-compose.prod.yml`, and [`05-DEPLOYMENT.md`](05-DEPLOYMENT.md).
-- [ ] Lighthouse mobile ≥ 90 Perf, ≥ 95 A11y; CLS ≈ 0 — **not done**
+- [x] Lighthouse mobile ≥ 90 Perf, ≥ 95 A11y; CLS ≈ 0 — **done and gated in CI.**
+      Measured 0.95–0.97 Perf, 1.00 A11y, CLS 0, LCP 2.7–3.0s across six templates.
+      Getting there meant cutting page weight 783 → ~330 KiB: variable fonts,
+      dropping the `latin-ext` subset (348 KiB for one macron in a *comment*),
+      and removing the inert Hindi toggle (98 KiB of Devanagari for a dead control).
 - [ ] Load-test the notices page — **not done**
 
 ### On `script-src 'unsafe-inline'` — a decision, not an oversight

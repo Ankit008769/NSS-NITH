@@ -8,7 +8,11 @@ WORKDIR /app
 
 # ---- dependencies -----------------------------------------------------------
 FROM base AS deps
-COPY package.json pnpm-lock.yaml ./
+# pnpm-workspace.yaml carries the `overrides` block (security pins) and
+# `allowBuilds`. Without it, pnpm inside the container sees no overrides, which
+# no longer matches what the lockfile records, and `--frozen-lockfile` aborts
+# with ERR_PNPM_LOCKFILE_CONFIG_MISMATCH.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY prisma ./prisma
 # `--frozen-lockfile` makes a lockfile drift fail the build rather than silently
 # resolving something different from what was tested.
@@ -49,9 +53,17 @@ RUN mkdir -p /app/var/uploads && chown -R nextjs:nodejs /app/var
 
 USER nextjs
 EXPOSE 3020
+# A default, not a fixed value. Platforms that assign a port (Railway, Fly,
+# Cloud Run) override PORT at runtime, and Next's standalone server reads it —
+# so the app follows automatically. HOSTNAME must be 0.0.0.0 or the container
+# only listens on loopback and every health probe fails.
 ENV PORT=3020 HOSTNAME=0.0.0.0
 
+# Probes $PORT rather than a literal, so this keeps working when the platform
+# assigns a different one. Hardcoding 3020 here meant the app came up fine on
+# Railway's port while the healthcheck failed against 3020 and the container was
+# reported unhealthy.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:3020/robots.txt').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3020)+'/robots.txt').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
 CMD ["node", "server.js"]

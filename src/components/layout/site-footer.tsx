@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { KonarkWheel } from "@/components/brand/konark-wheel";
+import { NithLockupOnDark, NssEmblem } from "@/components/brand/emblems";
 import {
   footerNav,
   importantLinks,
@@ -61,12 +61,29 @@ export async function SiteFooter() {
         {/* Identity + contact */}
         <div className="lg:col-span-2">
           <div className="flex items-center gap-3">
-            <KonarkWheel size={40} className="text-paper/80" />
+            {/* alt="" — the organisation name sits immediately beside it. */}
+            <NssEmblem size={44} className="shrink-0" />
             <div>
               <p className="font-serif text-h4 font-semibold">{siteConfig.name}</p>
               <p className="text-sm text-paper/80">{siteConfig.institute}</p>
             </div>
           </div>
+
+          {/*
+            The footer is navy-900 — the one surface where the *full* NITH
+            lockup is legible. Its institute name is set in white, so anywhere
+            lighter it would simply not appear.
+          */}
+          <a
+            href={siteConfig.instituteUrl}
+            rel="noreferrer"
+            className="mt-4 inline-flex min-h-11 items-center"
+          >
+            <NithLockupOnDark
+              width={230}
+              alt={`${siteConfig.institute} (opens the institute website)`}
+            />
+          </a>
           <p className="mt-3 text-xs font-semibold tracking-[0.18em] text-paper/70 uppercase">
             {siteConfig.motto}
           </p>

@@ -1,4 +1,4 @@
-import { KonarkWheel } from "@/components/brand/konark-wheel";
+import { NssEmblem } from "@/components/brand/emblems";
 import { siteConfig } from "@/lib/site-config";
 
 /** Frame shared by every step of the sign-in flow. */
@@ -16,7 +16,8 @@ export function LoginShell({
   return (
     <div className="w-full max-w-md">
       <div className="mb-6 flex items-center gap-3">
-        <KonarkWheel size={40} className="text-navy-600" />
+        {/* alt="" — "NSS NITH Admin" is the adjacent heading. */}
+        <NssEmblem size={40} className="shrink-0" />
         <div>
           <p className="font-serif text-h4 font-semibold text-ink-900">
             {siteConfig.shortName} Admin

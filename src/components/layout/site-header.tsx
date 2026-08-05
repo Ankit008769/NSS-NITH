@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { KonarkWheel } from "@/components/brand/konark-wheel";
+import { NithEmblem, NssEmblem } from "@/components/brand/emblems";
 import { AccessibilityControls } from "@/components/layout/accessibility-controls";
 import { PrimaryNav } from "@/components/layout/primary-nav";
 import { siteConfig } from "@/lib/site-config";
@@ -81,18 +81,17 @@ export function SiteHeader() {
       <header className="border-b border-ink-300 bg-paper">
         <div className="container-content flex items-center justify-between gap-4 py-4 sm:py-5">
           <Link href="/" className="flex items-center gap-3 sm:gap-4">
-            {/* Placeholder mark — the official NSS emblem is uploaded via the admin
-                panel in Phase 4 and swapped in here. See components/brand. */}
-            <KonarkWheel
-              size={56}
-              className="shrink-0 text-navy-600 sm:hidden"
-              title="NSS emblem"
-            />
-            <KonarkWheel
-              size={68}
-              className="hidden shrink-0 text-navy-600 sm:block"
-              title="NSS emblem"
-            />
+            {/*
+              The real NSS emblem. `alt=""` on purpose: the link's accessible
+              name already comes from the "National Service Scheme / NIT
+              Hamirpur" text beside it, so labelling the image too would make a
+              screen reader announce the organisation twice.
+
+              `priority` because this is above the fold on every page and is a
+              LCP candidate on short pages.
+            */}
+            <NssEmblem size={56} className="shrink-0 sm:hidden" priority />
+            <NssEmblem size={68} className="hidden shrink-0 sm:block" priority />
             <span className="block">
               <span className="block font-serif text-h3 leading-tight font-semibold text-navy-700 sm:text-h2">
                 {siteConfig.name}
@@ -109,17 +108,21 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          {/* Institute emblem slot, right-aligned per the nith.ac.in convention. */}
-          <div
-            className="hidden shrink-0 flex-col items-center justify-center rounded-md border border-dashed border-ink-300 px-3 py-2 text-center md:flex"
-            aria-hidden="true"
+          {/*
+            Institute emblem, right-aligned per the nith.ac.in convention.
+
+            This is the *cropped* gold emblem, not the full lockup — the supplied
+            lockup renders its institute name in white for a dark background and
+            would be invisible here. It links out to the institute, so unlike the
+            NSS mark it has no adjacent text and does need real alt text.
+          */}
+          <a
+            href={siteConfig.instituteUrl}
+            rel="noreferrer"
+            className="hidden shrink-0 md:block"
           >
-            <span className="text-xs leading-tight text-ink-500">
-              NITH
-              <br />
-              emblem
-            </span>
-          </div>
+            <NithEmblem size={60} alt={`${siteConfig.institute} (opens the institute website)`} />
+          </a>
         </div>
       </header>
 

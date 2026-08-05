@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
-import { KonarkWheel } from "@/components/brand/konark-wheel";
+import { NssEmblem } from "@/components/brand/emblems";
 import type { SessionUser } from "@/lib/auth/session";
 import { logoutAction } from "@/server/admin/actions/auth";
 import { cn } from "@/lib/utils";
@@ -76,7 +76,7 @@ export function AdminSidebar({ user }: { user: SessionUser }) {
       {/* Mobile bar */}
       <div className="flex items-center justify-between border-b border-ink-300 bg-navy-900 px-4 py-3 lg:hidden">
         <Link href="/nssadmin" className="flex items-center gap-2 text-paper">
-          <KonarkWheel size={22} />
+          <NssEmblem size={22} className="shrink-0" />
           <span className="font-serif font-semibold">NSS Admin</span>
         </Link>
         <button
@@ -99,7 +99,7 @@ export function AdminSidebar({ user }: { user: SessionUser }) {
         )}
       >
         <div className="hidden items-center gap-2 px-5 py-5 text-paper lg:flex">
-          <KonarkWheel size={26} />
+          <NssEmblem size={26} className="shrink-0" />
           <span className="font-serif text-h4 font-semibold">NSS Admin</span>
         </div>
 

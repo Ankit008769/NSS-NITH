@@ -16,9 +16,118 @@ host that filesystem is read-only and ephemeral, so every upload would fail. A
 Vercel deploy needs a Blob or R2 driver written first — the interface is already
 there, so it is one implementation, not a refactor.
 
+### Interim: Railway
+
+Until the institute VM exists, **Railway** is the temporary host. It was chosen
+because it provides a **persistent volume**, which is the whole point: the
+existing `Dockerfile` and `MEDIA_DRIVER=local` run unchanged, so nothing written
+for Railway is thrown away. Moving to the college server later is the same image
+with different environment variables.
+
+Config lives in `railway.toml`.
+
 ---
 
-## Deploy
+## Deploy to Railway (temporary)
+
+Install the CLI. **Do not paste your token into a shared terminal or a chat** —
+export it in your own shell:
+
+```bash
+brew install railway
+```
+
+```bash
+export RAILWAY_TOKEN=...
+```
+
+```bash
+railway link
+```
+
+### 1. Postgres
+
+```bash
+railway add --database postgres
+```
+
+Railway injects `DATABASE_URL` into the service — nothing to copy by hand.
+
+### 2. The uploads volume
+
+In the Railway dashboard, add a **Volume** to the web service mounted at:
+
+```
+/app/var/uploads
+```
+
+Not optional. Without it, uploads survive until the next deploy and then vanish
+— while the database still references them, so every image 404s. This volume is
+as important as the database.
+
+### 3. Variables
+
+```bash
+railway variables --set "AUTH_SECRET=$(openssl rand -base64 32)" --set "MEDIA_DRIVER=local" --set "NODE_ENV=production"
+```
+
+Generate a **fresh** `AUTH_SECRET` for this environment; never reuse the local
+development value, because it encrypts the stored TOTP secrets.
+
+`NEXT_PUBLIC_SITE_URL` is **baked in at build time** (see the `ARG` in the
+Dockerfile), so it must be set before the first build, and the service must be
+**rebuilt** — not merely restarted — if the domain changes later:
+
+```bash
+railway variables --set "NEXT_PUBLIC_SITE_URL=https://<your-app>.up.railway.app"
+```
+
+### 4. Deploy, migrate, create an admin
+
+```bash
+railway up
+```
+
+```bash
+railway run pnpm prisma migrate deploy
+```
+
+```bash
+railway run pnpm db:seed:pages
+```
+
+The admin script prompts for a password with echo off, so it needs a real
+terminal:
+
+```bash
+railway run pnpm tsx scripts/create-admin.ts
+```
+
+First sign-in forces authenticator enrolment and shows ten recovery codes once.
+
+### 5. Verify
+
+```bash
+curl -sI https://<your-app>.up.railway.app/ | head -1
+```
+
+Then sign in at `/nssadmin/login` and **upload one photograph**. That single test
+proves the volume is mounted correctly, which is the thing most likely to be
+wrong.
+
+### Known limits of this setup
+
+- **One replica.** The uploads volume is read-write and cannot be shared across
+  instances; `railway.toml` pins `numReplicas = 1`. Scaling out needs the
+  Blob/R2 driver first.
+- **Free tiers sleep.** A cold start makes the first visit slow — fine for
+  internal review, poor for a demo to the NSS office.
+- **Back up before you rely on it.** `pnpm db:backup` covers Postgres *and* the
+  uploads volume. Run it before any migration.
+
+---
+
+## Deploy (institute VM)
 
 ```bash
 cp .env.example .env.production

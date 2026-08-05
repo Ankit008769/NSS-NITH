@@ -1,0 +1,26 @@
+# Railway deployment — temporary host until the institute VM is available.
+#
+# Railway is used rather than a serverless host because it gives a persistent
+# volume, which means `MEDIA_DRIVER=local` works unchanged and no Blob/R2 driver
+# is needed. The same Dockerfile and the same driver then move to the college
+# server with only environment variables changing.
+#
+# See docs/05-DEPLOYMENT.md for the full runbook.
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# /robots.txt is served by a route handler that touches neither the database nor
+# the session layer, so it reports "the app is up" without also asserting
+# "Postgres is reachable" — a health probe that fails during a brief database
+# blip would restart a container that is actually fine.
+healthcheckPath = "/robots.txt"
+healthcheckTimeout = 120
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+
+# Single instance: the uploads volume is mounted read-write and cannot be shared
+# across replicas. Scaling horizontally requires the Blob/R2 driver first.
+numReplicas = 1

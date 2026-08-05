@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# A newer push to the same branch supersedes a queued run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Lint, types, contrast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Prisma Client generates into src/, which is gitignored.
+      - run: pnpm prisma generate
+      - run: pnpm verify
+
+  accessibility:
+    name: Accessibility & security gates
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: nss
+          POSTGRES_PASSWORD: nss_local_dev
+          POSTGRES_DB: nss_nith
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://nss:nss_local_dev@localhost:5433/nss_nith?schema=public
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3100
+      # Length-check only; protects nothing, and is never a real secret.
+      AUTH_SECRET: ci-only-secret-value-not-used-in-production-0000
+      MEDIA_DRIVER: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm prisma migrate deploy
+      - run: pnpm prisma generate
+      - run: pnpm db:seed
+      - run: pnpm db:seed:pages
+      # Chromium only: these gates test markup, focus order and reflow, none of
+      # which differ enough across engines to justify tripling the run time.
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+  lighthouse:
+    name: Lighthouse budgets
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: nss
+          POSTGRES_PASSWORD: nss_local_dev
+          POSTGRES_DB: nss_nith
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://nss:nss_local_dev@localhost:5433/nss_nith?schema=public
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3100
+      AUTH_SECRET: ci-only-secret-value-not-used-in-production-0000
+      MEDIA_DRIVER: local
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm prisma migrate deploy
+      - run: pnpm prisma generate
+      - run: pnpm db:seed
+      - run: pnpm db:seed:pages
+      # lighthouserc.js starts the server itself, so the build has to exist first.
+      - run: pnpm build
+      - run: pnpm lhci

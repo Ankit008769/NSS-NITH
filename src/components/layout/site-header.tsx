@@ -39,25 +39,20 @@ export function SiteHeader() {
           <AccessibilityControls />
 
           <div className="flex items-center gap-1">
-            {/* Language toggle is wired up in Phase 7 (next-intl). Present now so the
-                shell is laid out for it and the space is accounted for. */}
-            <span
-              className="inline-flex min-h-8 items-center rounded-sm px-2 text-sm font-semibold text-navy-700"
-              aria-current="true"
-            >
-              English
-            </span>
-            <span className="text-ink-300" aria-hidden="true">
-              |
-            </span>
-            <span
-              className="inline-flex min-h-8 items-center rounded-sm px-2 text-sm text-ink-500"
-              title="Hindi translation arrives in Phase 7"
-            >
-              हिंदी
-            </span>
+            {/*
+              The inert EN / हिंदी toggle used to sit here. It was removed, for
+              two measured reasons:
 
-            <span className="mx-1 h-4 w-px bg-ink-300" aria-hidden="true" />
+              1. The single Devanagari word pulled a 98 KiB font subset on every
+                 page — 23% of total page weight — for a control that did
+                 nothing.
+              2. It advertised a language that is not available. The
+                 accessibility statement already says so in writing; showing a
+                 dead toggle contradicted it.
+
+              Restore both this and the `devanagari` subset in app/layout.tsx
+              together, when next-intl actually lands.
+            */}
 
             <Link
               href="/search"

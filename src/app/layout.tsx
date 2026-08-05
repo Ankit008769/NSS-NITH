@@ -14,19 +14,37 @@ import "./globals.css";
  * footer. Only genuinely global things belong here: fonts, tokens, and the
  * accessibility-preference bootstrap.
  */
+/*
+ * Variable fonts, deliberately — `weight` is omitted so next/font fetches the
+ * single variable file per family rather than one static file per weight.
+ *
+ * Measured: five static weights cost 519 KiB of font on the home page (67% of
+ * total page weight), which on Lighthouse's simulated 1.5 Mbps profile alone
+ * pushed LCP to 5.5s. A variable face covers 300–700 continuously in one file,
+ * so adding the light display weight now costs nothing extra instead of pulling
+ * two more downloads.
+ *
+ * `latin` only. `latin-ext` was preloading 348 KiB across the two families —
+ * 45% of the whole page — and an audit of the codebase found exactly one
+ * character in that range (the macron in a *comment* in lib/slug.ts). Nothing
+ * rendered needs it.
+ *
+ * If an editor later types a name with a macron, `font-display: swap` means it
+ * falls back to the system serif/sans for that glyph rather than showing tofu —
+ * a slightly different letterform on rare words, in exchange for roughly two
+ * seconds on a 1.5 Mbps connection. Re-add the subset if real content starts
+ * using it regularly.
+ */
 const notoSans = Noto_Sans({
   variable: "--font-noto-sans",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   display: "swap",
-  // No 300/light: it fails contrast at small sizes and reads cheap on projectors.
-  weight: ["400", "500", "600", "700"],
 });
 
 const notoSerif = Noto_Serif({
   variable: "--font-noto-serif",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   display: "swap",
-  weight: ["400", "600", "700"],
 });
 
 export const metadata: Metadata = {

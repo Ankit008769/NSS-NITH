@@ -151,7 +151,7 @@ function AttentionCard({
     <li>
       <Link
         href={href}
-        className="block rounded-md border border-ink-300 bg-paper p-4 hover:border-navy-600"
+        className="hover-lift block rounded-md border border-ink-300 bg-paper p-4 hover:border-navy-600"
       >
         <span
           className={`font-serif text-h1 font-bold ${value > 0 ? "text-red-600" : "text-ink-500"}`}
@@ -178,7 +178,7 @@ function CountCard({
     <li>
       <Link
         href={href}
-        className="block rounded-md border border-ink-300 bg-paper p-4 hover:border-navy-600"
+        className="hover-lift block rounded-md border border-ink-300 bg-paper p-4 hover:border-navy-600"
       >
         <span className="font-serif text-h2 font-bold text-navy-700" data-tabular>
           {value}

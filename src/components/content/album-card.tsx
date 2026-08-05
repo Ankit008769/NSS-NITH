@@ -8,7 +8,7 @@ export function AlbumCard({ album }: { album: Album }) {
     <li>
       <Link
         href={`/gallery/${album.slug}`}
-        className="group block overflow-hidden rounded-md border border-ink-300 bg-paper shadow-card hover:border-navy-600"
+        className="hover-lift group block overflow-hidden rounded-md border border-ink-300 bg-paper shadow-card hover:border-navy-600"
       >
         <MediaSlot
           alt={album.cover?.alt ?? `Cover photograph for the album ${album.title}`}

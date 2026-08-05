@@ -104,14 +104,27 @@ export default async function EventsPage(props: {
         </p>
 
         {events.length > 0 ? (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {/* EventCard renders an <article>; a <ul> may only contain <li>. */}
-            {events.map((event) => (
-              <li key={event.slug}>
-                <EventCard event={event} />
-              </li>
-            ))}
-          </ul>
+          <>
+            {/*
+              EventCard titles are <h3> — correct on wing pages where they sit
+              under a section <h2>, but this index had none, so the document
+              went h1 → h3 and skipped a level (WCAG 1.3.1; caught by
+              Lighthouse). Visually hidden because the tabs above already say
+              which list this is, but a screen reader still gets the structure.
+            */}
+            <h2 className="sr-only">
+              {showPast ? "Past events" : "Upcoming events"}
+              {activeWingName ? ` in ${activeWingName}` : ""}
+            </h2>
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {/* EventCard renders an <article>; a <ul> may only contain <li>. */}
+              {events.map((event) => (
+                <li key={event.slug}>
+                  <EventCard event={event} />
+                </li>
+              ))}
+            </ul>
+          </>
         ) : (
           <EmptyState
             title={showPast ? "No past events recorded" : "No upcoming events"}

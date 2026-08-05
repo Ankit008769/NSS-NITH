@@ -44,3 +44,5 @@ var/backups
 /playwright-report
 /blob-report
 /playwright/.cache
+# Lighthouse CI reports (regenerated on every run)
+/.lighthouseci

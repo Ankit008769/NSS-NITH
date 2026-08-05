@@ -7,7 +7,7 @@ export function WingTile({ wing }: { wing: Wing }) {
     <li>
       <Link
         href={`/programmes/${wing.slug}`}
-        className="group flex h-full flex-col gap-2 rounded-md border border-ink-300 bg-paper p-4 shadow-card transition-colors duration-150 hover:border-navy-600 hover:bg-navy-50"
+        className="hover-lift group flex h-full flex-col gap-2 rounded-md border border-ink-300 bg-paper p-4 shadow-card hover:border-navy-600 hover:bg-navy-50"
       >
         <span className="flex h-10 w-10 items-center justify-center rounded-md bg-navy-100 text-navy-600">
           <svg

@@ -42,8 +42,23 @@ test("axe: high-contrast theme", async ({ page }) => {
 
   // Set through the real control rather than by stamping the attribute, so the
   // test also proves the toggle applies the theme.
-  await page.getByRole("button", { name: /high contrast/i }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
+  //
+  // Polled rather than clicked once: `domcontentloaded` fires before React
+  // hydrates, so a single click can land on a not-yet-live button and be
+  // swallowed. That made this intermittently fail in the full parallel run
+  // while passing in isolation. Re-clicking until the attribute flips is
+  // deterministic without hiding a genuinely broken toggle — if the control
+  // never works, this still fails.
+  const toggle = page.getByRole("button", { name: /high contrast/i });
+  await expect
+    .poll(
+      async () => {
+        await toggle.click();
+        return page.locator("html").getAttribute("data-contrast");
+      },
+      { timeout: 10_000, message: "high-contrast toggle never applied the theme" },
+    )
+    .toBe("high");
 
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   expect(

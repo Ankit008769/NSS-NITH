@@ -190,6 +190,10 @@
   --radius-lg: 8px;
 
   --shadow-card: 0 1px 2px rgb(17 24 39 / 0.06);
+  /* Used on hover for clickable cards only — still restrained, just enough lift
+     to confirm the card is interactive. Not the floaty SaaS shadow this system
+     otherwise rejects. */
+  --shadow-card-hover: 0 4px 10px rgb(17 24 39 / 0.08);
   --shadow-menu: 0 8px 24px rgb(17 24 39 / 0.12);
 }
 
@@ -224,6 +228,19 @@
     font-weight: 600;
     color: var(--palette-ink-900);
     text-wrap: balance;
+  }
+
+  /*
+    A light weight for the two largest headings only. WCAG's contrast formula
+    already asks less of large text (3:1 vs 4.5:1 at 24px+), which is exactly
+    where a thin weight stays legible instead of thinning into the background —
+    the reason 300 was banned outright before. h3 and below keep 600: at 18–20px
+    a light weight loses definition against the page background.
+  */
+  h1,
+  .text-display {
+    font-weight: 300;
+    letter-spacing: -0.01em;
   }
 
   /* Visible focus is mandatory (WCAG 2.4.7). Do not remove — swap it. */
@@ -323,6 +340,23 @@
 /* The gold hairline that signals institute affiliation. Decorative only. */
 @utility rule-gold {
   border-block-end: 1px solid var(--palette-gold-500);
+}
+
+/*
+ * A small, restrained hover state for clickable cards: 1px of lift and the
+ * hover shadow token, nothing that reads as a SaaS tile. Border-colour hover
+ * already exists at most call sites; this adds the motion without adding a new
+ * shadow scale. `prefers-reduced-motion` turns the transform off below.
+ */
+@utility hover-lift {
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out,
+    border-color 150ms ease-out;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
 }
 
 /* ==========================================================================
